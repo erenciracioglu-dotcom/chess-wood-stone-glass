@@ -41,8 +41,8 @@ canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s eas
 </div>
 
 <style>
-#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(1120px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:8px 10px 8px 16px;background:var(--paper);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(60,50,40,.12)}
-#status{min-width:0;flex:1 1 180px}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 20px);box-sizing:border-box;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:8px 10px 8px 16px;background:var(--paper);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(60,50,40,.12)}
+#status{min-width:170px;flex:1 1 auto}
 #st-main{display:block;font-weight:650;font-size:15px;line-height:1.25}
 #st-sub{display:block;font-size:12px;color:#62666d;min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #times{display:flex;gap:6px;font-variant-numeric:tabular-nums}
@@ -55,7 +55,8 @@ canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s eas
 #actions .pill:hover:not(:disabled){background:rgba(40,44,52,.07)}
 #actions .pill[aria-pressed="true"]{background:var(--accent);color:#f3f3f1}
 #actions .pill#b-new{background:var(--accent);color:#f3f3f1;border-color:var(--accent)}
-@media (max-width:640px){#bar{border-radius:18px;padding:8px 10px;gap:8px}#status{flex-basis:100%}#actions{justify-content:flex-start;width:100%}#times{order:-1}}
+@media (max-width:640px){#bar{border-radius:18px;padding:8px 10px;gap:8px}#status{flex-basis:100%;min-width:0}#actions{justify-content:flex-start;width:100%}#times{order:-1}}
+#bar.stacked #actions{width:100%;justify-content:center}
 </style>
 <div id="bar" class="ui">
   <div id="status" aria-live="polite"><span id="st-main">White to move</span><span id="st-sub"></span></div>
@@ -6516,6 +6517,12 @@ function refreshHL() {
   }
   dirty = true;
 }
+// the bar is as wide as its contents; when the buttons have to drop to a second row, that row is centred
+function layoutBar() {
+  const b = $('bar'); b.classList.remove('stacked');
+  if ($('actions').offsetTop > $('status').offsetTop + 6) b.classList.add('stacked');
+}
+addEventListener('resize', layoutBar);
 const NAMES = { get 0() { return t('white'); }, get 1() { return t('black'); } };
 function refreshUI() {
   const g = G.g, s = g.side; let main, sub = '';
@@ -6527,6 +6534,7 @@ function refreshUI() {
     if (g.inCheck()) sub = t('check'); const last = G.recs[G.recs.length - 1]; if (last) sub = (sub ? sub + ' · ' : '') + `${t('last')}: ${Math.ceil(G.recs.length / 2)}${last.mover.color ? '…' : '.'} ${last.san}`;
   }
   $('st-main').textContent = main; $('st-sub').textContent = sub;
+  requestAnimationFrame(layoutBar);
   $('b-undo').disabled = G.free || !G.recs.length || G.busy;
   $('b-resign').disabled = G.free || !!G.over || !G.moves.length;
   $('b-draw').hidden = G.opp !== 'human'; $('b-draw').disabled = G.free || !!G.over || !G.moves.length;
