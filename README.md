@@ -14,6 +14,7 @@ Tarayıcıda çalışan, gerçekçi görünümlü 3B bir satranç oyunu. Tek bir
 - **Tam kurallar:** rok, geçerken alma, terfi, pat, 50 hamle kuralı, üç kez tekrar, yetersiz materyal, süre.
 - **Fizik:** alınan taşlar devrilip tahtanın yanına düşer, kaybedenin şahı devrilir. **Serbest oyun** modunda taşları tutup fırlatabilir, **Topla** ile hepsini yerine dizebilirsin.
 - **Sesler:** malzemeye göre üretilir. Keçeli taban, mermer ve cam farklı tınlar; taş tahtaya, masaya ya da başka taşa çarpınca ses değişir. Saat tıkırdar, dijital saat süre bitince bipler.
+- **Kılavuz:** her taşın nasıl gittiğini küçük tahta çizimleriyle gösterir; rok, geçerken alma, terfi, mat, pat ve beraberlik kurallarını anlatır (kısayol: H). Saatli oyunda açınca saat durur.
 - **Duraklat:** saati durdurur ve tahtayı bulanıklaştırır, kimse pozisyona göz atamaz (kısayol: P).
 - Geri al, terk et, tahtayı çevir, alan derinliği aç/kapa, ses aç/kapa. Fare ya da dokunmatikle çevir, kaydır, yakınlaş.
 - **Dil:** varsayılan Türkçe, sağ alttaki **EN** düğmesiyle İngilizce. Seçim hatırlanır.
@@ -28,6 +29,7 @@ A photoreal 3D chess game that runs in the browser. One HTML file: nothing to in
 - **Full rules:** castling, en passant, promotion, stalemate, fifty-move rule, threefold repetition, insufficient material and time.
 - **Physics:** captured pieces topple and fall beside the board, and the losing king tips over. In **Free play** you can grab and throw pieces; **Tidy up** puts every piece back.
 - **Sound:** generated per material. Felt bases, marble and glass each sound different, and a knock on the board, the table or another piece changes the sound. The mechanical clocks tick and the digital one beeps when time runs out.
+- **Manual:** shows how every piece moves with small board diagrams, and explains castling, en passant, promotion, checkmate, stalemate and draws (shortcut: H). Opening it in a timed game stops the clock.
 - **Pause:** stops the clock and blurs the board so nobody can study the position (shortcut: P).
 - Undo, resign, flip the board, toggle depth of field and sound. Rotate, pan and zoom with mouse or touch.
 - **Language:** Turkish by default; the **TR** / **EN** button switches, and the choice is remembered.
