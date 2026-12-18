@@ -5756,6 +5756,11 @@ function makeAudio() {
     }
     setTimeout(() => { voices--; try { g.disconnect(); } catch (e) {} }, (end + delay) * 1000 + 60);
   }
+  // wooden knocks shared with the tavla game: a low hollow thump plus a bright lacquer click, all gone within ~0.05 s
+  const WOOD_KNOCK = {
+    onBoard: { modes: [[160, 0.04, 0.5], [340, 0.02, 0.36], [780, 0.009, 0.18]], noise: ['bandpass', 1800, 0.8, 0.007, 0.6] },
+    onPiece: { modes: [[640, 0.012, 0.3], [1350, 0.007, 0.16]], noise: ['bandpass', 2400, 1.0, 0.005, 0.6] },
+  };
   const KIND_PITCH = { pawn: 1.12, knight: 1.0, bishop: 0.98, rook: 0.95, queen: 0.9, king: 0.86 };   // bigger pieces sound a little lower
   return {
     start, get on() { return on; },
@@ -5763,6 +5768,12 @@ function makeAudio() {
     // a piece meets something. surface: 'board' | 'table' | 'piece'; felt: the felt base took the blow
     hit(theme, kind, surface, felt, level, pan) {
       const m = R[theme], pitch = KIND_PITCH[kind] || 1;
+      if (theme === 'wood') {           // varnished wood: the short, dry "tak" of the tavla checkers, no ringing
+        if (surface === 'piece') strike(WOOD_KNOCK.onPiece, level, pan, pitch);
+        else if (surface === 'table') { strike(R.table, level * 0.8, pan, 1); strike(WOOD_KNOCK.onPiece, level * 0.5, pan, pitch * 0.9); }
+        else strike(WOOD_KNOCK.onBoard, level, pan, pitch);
+        return;
+      }
       if (surface === 'table') { strike(R.table, level * 0.9, pan, 1); strike(m[felt && theme !== 'glass' ? 'felt' : 'hard'], level * 0.5, pan, pitch * 0.9); }
       else if (surface === 'piece') strike(m.piece, level, pan, pitch);
       else strike(m[felt ? 'felt' : 'hard'], level, pan, pitch);
